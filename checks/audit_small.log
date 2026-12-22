@@ -1,0 +1,5 @@
+Lemma 3 ok
+Lemma 4 and the ten matchings of Prop. 6 ok
+largest n not covered by the padded blow-up: 79 ; smaller n that do work: [16, 17, 18, 19, 32, 33, 34, 35, 36, 37, 38, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76]
+Prop. 8 algebra ok: 2425/18
+numerical comparisons ok

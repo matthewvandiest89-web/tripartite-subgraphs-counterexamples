@@ -1,0 +1,5 @@
+graph: srg(100,22,0,6), three pairwise non-adjacent vertices have exactly 2 common neighbours
+claim 1: principal minors 169320 4257 297 672811911 7738511 784080 2193840
+claim 2: sum T = [-15701700 50000 0 0 0 0]
+200 colourings: both claims confirmed
+P1 >= 15701700/50000 > 314 and P1 is even, so D_3 >= 158; 121*158 = 19118 > 10000 ; 256*158 = 40448 > 30000

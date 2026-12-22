@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: Please cite the paper.
+title: Counterexamples to a conjecture of Balogh, Clemen and Lidický on tripartite subgraphs of triangle-free graphs
+type: software
+authors:
+  - family-names: van Diest
+    given-names: Matthew Leroy
+    orcid: https://orcid.org/0009-0004-7741-2537
+version: 1.0.0
+date-released: 2026-12-22
+doi: 10.5281/zenodo.25534666
+repository-code: https://github.com/matthewvandiest89-web/tripartite-subgraphs-counterexamples
+license: Apache-2.0

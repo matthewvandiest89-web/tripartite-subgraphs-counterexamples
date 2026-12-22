@@ -1,0 +1,23 @@
+@D3.D_le : ∀ {V : Type u_1} [inst : Fintype V] {k : ℕ} (G : SimpleGraph V) (c : V → Fin k), 2 * D3.D k G ≤ D3.mono2 G c
+'D3.D_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@D3.exists_coloring : ∀ {V : Type u_1} [inst : Fintype V] {k : ℕ},
+  0 < k → ∀ (G : SimpleGraph V), ∃ c, D3.mono2 G c ≤ 2 * D3.D k G
+'D3.exists_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+@D3.D_blowup : ∀ {V : Type u_1} [Fintype V] {k : ℕ},
+  0 < k → ∀ (G : SimpleGraph V) (m : ℕ), D3.D k (D3.blowup G m) = m ^ 2 * D3.D k G
+'D3.D_blowup' depends on axioms: [propext, Classical.choice, Quot.sound]
+D3.D_clebsch : D3.D 3 D3.clebsch = 3
+'D3.D_clebsch' depends on axioms: [propext, Classical.choice, Quot.sound]
+D3.D_blowup_clebsch : ∀ (m : ℕ), D3.D 3 (D3.blowup D3.clebsch m) = 3 * m ^ 2
+'D3.D_blowup_clebsch' depends on axioms: [propext, Classical.choice, Quot.sound]
+D3.D_HS : 135 ≤ D3.D 3 D3.HS
+'D3.D_HS' depends on axioms: [propext, Classical.choice, Quot.sound]
+D3.D_blowup_HS : ∀ (m : ℕ), 135 * m ^ 2 ≤ D3.D 3 (D3.blowup D3.HS m)
+'D3.D_blowup_HS' depends on axioms: [propext, Classical.choice, Quot.sound]
+D3.counterexample : ∀ (n : ℕ), 80 ≤ n → ∃ G, G.CliqueFree 3 ∧ n ^ 2 < 121 * D3.D 3 G
+'D3.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+D3.constant_ge : ∀ (c : ℝ),
+  (∀ (n : ℕ) (G : SimpleGraph (Fin n)), G.CliqueFree 3 → ↑(D3.D 3 G) ≤ c * ↑n ^ 2) → 27 / 2000 ≤ c
+'D3.constant_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+D3.conjecture_false : ¬D3.Conjecture
+'D3.conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]

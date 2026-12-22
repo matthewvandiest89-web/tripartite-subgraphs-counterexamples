@@ -1,0 +1,7 @@
+__pycache__/
+.lake/
+d3.export
+*.aux
+*.fls
+*.fdb_latexmk
+*.out

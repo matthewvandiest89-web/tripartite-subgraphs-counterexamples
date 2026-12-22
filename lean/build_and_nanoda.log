@@ -1,0 +1,106 @@
+Tue Dec 22 15:42:04 UTC 2026
+Lean (version 4.37.0-rc2, x86_64-unknown-linux-gnu, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)
+info: mathlib: materializing new dependency
+info: mathlib: fetching revision '0c200c9b54fe785fbaeea52be8f47c60245788bc' from https://github.com/leanprover-community/mathlib4
+info: mathlib: checking out revision '0c200c9b54fe785fbaeea52be8f47c60245788bc'
+info: plausible: materializing new dependency
+info: plausible: fetching revision '10a034bc597af9a00d9a375e525ec4a2cc927a07' from https://github.com/leanprover-community/plausible
+info: plausible: checking out revision '10a034bc597af9a00d9a375e525ec4a2cc927a07'
+info: LeanSearchClient: materializing new dependency
+info: LeanSearchClient: fetching revision 'ea7f49dfb79d83c4be55752d361cac9a90586fb4' from https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision 'ea7f49dfb79d83c4be55752d361cac9a90586fb4'
+info: importGraph: materializing new dependency
+info: importGraph: fetching revision '8ed31b1765ebc5b43f2076e6c166c578db04cc12' from https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision '8ed31b1765ebc5b43f2076e6c166c578db04cc12'
+info: proofwidgets: materializing new dependency
+info: proofwidgets: fetching revision '5ba14dbfd751c6cabd0e00ec7e483dbb058a4d1a' from https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision '5ba14dbfd751c6cabd0e00ec7e483dbb058a4d1a'
+info: aesop: materializing new dependency
+info: aesop: fetching revision 'b6c08e4ab3d2e53692e6ff1d59c05756b30633a7' from https://github.com/leanprover-community/aesop
+info: aesop: checking out revision 'b6c08e4ab3d2e53692e6ff1d59c05756b30633a7'
+info: Qq: materializing new dependency
+info: Qq: fetching revision '7a1919c71246628c549c802b971212a21af77eb3' from https://github.com/leanprover-community/quote4
+info: Qq: checking out revision '7a1919c71246628c549c802b971212a21af77eb3'
+info: batteries: materializing new dependency
+info: batteries: fetching revision 'e8e5cbcdeaa844fd93d3b5cab6b64b05f16d633b' from https://github.com/leanprover-community/batteries
+info: batteries: checking out revision 'e8e5cbcdeaa844fd93d3b5cab6b64b05f16d633b'
+info: Cli: materializing new dependency
+info: Cli: fetching revision 'ede83ee5d3be8ccd213d851768a67f53536c52b1' from https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision 'ede83ee5d3be8ccd213d851768a67f53536c52b1'
+✔ [5/17] Built Cache.Cli (221ms)
+✔ [9/25] Built Cache.Lean (296ms)
+✔ [11/25] Built Cache.Env (212ms)
+✔ [13/31] Built Batteries.Tactic.OpenPrivate (724ms)
+✔ [15/31] Built Cache.Infra (228ms)
+✔ [18/65] Built Cache.Location (358ms)
+✔ [20/65] Built Cache.Cli:c.o (426ms)
+✔ [21/65] Built Cache.Lean:c.o (193ms)
+✔ [22/65] Built Cache.IO (1.2s)
+✔ [23/65] Built Cache.Env:c.o (126ms)
+✔ [24/65] Built Cache.Infra:c.o (115ms)
+✔ [26/65] Built Cache.Location:c.o (223ms)
+✔ [27/65] Built Batteries.Tactic.OpenPrivate:c.o (880ms)
+✔ [28/65] Built Cache.Hashing (377ms)
+✔ [30/65] Built Cache.Hashing:c.o (562ms)
+✔ [31/65] Built Cache.IO:c.o (2.4s)
+✔ [32/65] Built Cache.Requests (1.8s)
+✔ [34/65] Built Cache.Marker (321ms)
+✔ [36/65] Built Cache.Marker:c.o (133ms)
+✔ [37/65] Built Cache.Upload.Curl (322ms)
+✔ [38/65] Built Cache.Upload.Rclone (399ms)
+✔ [41/65] Built Cache.Query (410ms)
+✔ [43/65] Built Cache.Upload.Curl:c.o (237ms)
+✔ [44/65] Built Cache.Upload.Rclone:c.o (309ms)
+✔ [45/65] Built Cache.Query:c.o (337ms)
+✔ [46/65] Built Cache.Upload.Azure (244ms)
+✔ [47/65] Built Cache.Upload.S3 (406ms)
+✔ [50/65] Built Cache.Warning (318ms)
+✔ [52/65] Built Cache.Upload.Azure:c.o (102ms)
+✔ [53/65] Built Cache.Requests:c.o (3.8s)
+✔ [54/65] Built Cache.Upload.S3:c.o (270ms)
+✔ [55/65] Built Cache.Upload.Defs (307ms)
+✔ [57/65] Built Cache.Warning:c.o (374ms)
+✔ [58/65] Built Cache.Upload.Defs:c.o (183ms)
+✔ [59/65] Built Cache.Upload (274ms)
+✔ [61/65] Built Cache.Upload:c.o (136ms)
+✔ [62/65] Built Cache.Main (1.1s)
+✔ [64/65] Built Cache.Main:c.o (964ms)
+✔ [65/65] Built cache:exe (1.7s)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Decompressing 9164 already-cached file(s) (1 already decompressed)
+No files to download
+Decompressed 9164 already-cached file(s)
+Completed successfully in 37152 ms!
+
+real	1m19.265s
+user	1m38.595s
+sys	0m42.165s
+cache exit 0
+✔ [18355/18371] Built D3.Spectral (8.2s)
+✔ [18356/18371] Built D3.Search (98s)
+✔ [18357/18371] Built D3.Basic (3.9s)
+✔ [18361/18371] Built D3.Clebsch (4.8s)
+✔ [18363/18371] Built D3.HSData (140s)
+✔ [18365/18371] Built D3.HigmanSims (3.0s)
+✔ [18367/18371] Built D3.Main (3.8s)
+✔ [18369/18371] Built D3 (2.7s)
+Build completed successfully (18371 jobs).
+
+real	2m36.202s
+user	4m14.703s
+sys	0m16.496s
+build exit 0
+axioms exit 0
+AXIOMS IDENTICAL
+export exit 0
+ce607b4f0127670eb673ca041d437fd5817702887dabbcecd6635c539d58b5ac  d3.export
+Checked 14424 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+
+real	3m5.038s
+user	5m43.995s
+sys	0m13.877s
+nanoda exit 0
+Tue Dec 22 15:49:17 UTC 2026

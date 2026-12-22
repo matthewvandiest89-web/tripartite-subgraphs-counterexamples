@@ -1,0 +1,185 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern,microtype}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,url}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem*{conjecture}{Conjecture}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title[Tripartite subgraphs of triangle-free graphs]{Counterexamples to a conjecture of Balogh, Clemen and Lidick\'y on tripartite subgraphs of triangle-free graphs}
+\author{Matthew Leroy van Diest}
+\address{Independent researcher, Leusden, The Netherlands}
+\thanks{ORCID: 0009-0004-7741-2537}
+\date{22 December 2026. Preprint, not peer reviewed. \href{https://doi.org/10.5281/zenodo.25534666}{doi:10.5281/zenodo.25534666}}
+\begin{document}
+\begin{abstract}
+Let $D_3(G)$ be the minimum number of edges whose deletion makes a graph $G$ $3$-partite. Balogh, Clemen and Lidick\'y conjectured that
+$D_3(G)\le n^2/121$ for every triangle-free graph $G$ on $n$ vertices, with the balanced blow-up of the Gr\"otzsch graph as extremal
+example. We show that this is false. The balanced blow-ups of the Clebsch graph satisfy $D_3=3n^2/256$, with a short proof by hand. For balanced
+blow-ups of the Higman--Sims graph, a spectral argument gives $D_3\ge 27n^2/2000$, and an exact computer-checked certificate strengthens
+this to $D_3\ge 43n^2/2500$. We formalised the disproof and the spectral bound in Lean~4. We checked the stronger bound separately using
+integer arithmetic.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For a graph $G$ let $D_k(G)$ be the minimum number of edges which can be deleted from $G$ to make it $k$-partite. Erd\H{o}s conjectured
+that $D_2(G)\le n^2/25$ for triangle-free $G$, with equality for the balanced blow-up of the pentagon. Balogh, Clemen and Lidick\'y proposed
+the following analogue for three parts.
+\begin{conjecture}[{\cite[Conjecture 2.1]{BCL}}] Let $G$ be a triangle-free graph on $n$ vertices. Then $D_3(G)\le n^2/121$.
+\end{conjecture}
+They note that it would be sharp for the balanced blow-up of the Gr\"otzsch graph, which has $11$ vertices. Let $F$ be the Clebsch graph
+($16$ vertices, $5$-regular) and $H$ the Higman--Sims graph \cite{HS} ($100$ vertices, $22$-regular). Both are triangle-free. For a graph $G$ let
+$G[m]$ be the balanced blow-up, in which every vertex is replaced by $m$ independent vertices.
+\begin{theorem}\label{thm:main} For every $m\ge1$,
+\[D_3(F[m])=3m^2=\tfrac{3}{256}\,n^2\quad(n=16m),\qquad 172\,m^2\le D_3(H[m])\le 182\,m^2\quad(n=100m).\]
+\end{theorem}
+Here $\frac3{256}>\frac1{85.4}$ and $\frac{172}{10000}>\frac1{58.2}$, so both families disprove the conjecture. For $H$ this can already be seen from a known eigenvalue bound, see Section~\ref{sec:spec}.
+ A constant $c$ with
+$D_3(G)\le cn^2$ for all triangle-free $G$ must satisfy $c\ge 43/2500$. We do not know the best constant, and we do not claim that $H$ is extremal.
+The structural facts about $F$ and $H$ that we use are classical. The graph $H$ has appeared in related problems. Brandt used it as a counterexample to a conjecture on sparse subsets of triangle-free graphs, see
+\cite[Section 1]{BCL}. Cai, Chen and Zhang \cite{CCZ} proved that every triangle-free graph on $n\ge1$ vertices satisfies
+$\lambda_{\max}+\lambda_{\min}\le 7n/50$, with equality precisely for balanced blow-ups of $H$. For related results on the signless Laplacian, see
+\cite{BCLNV}. Blow-ups of $F$ also disprove a different conjecture from the same paper, \cite[Conjecture 1.4]{BCL}, for part of its range \cite{vD}.
+
+
+Deleting the edges inside the classes of a partition into three classes makes a graph $3$-partite, and every set of edges whose deletion makes
+it $3$-partite contains all edges inside the classes of some partition. So $D_3(G)$ is the minimum number of \emph{monochromatic} edges over
+all maps $V(G)\to\{0,1,2\}$, which we call $3$-colourings.
+
+\begin{lemma}\label{lem:blow} $D_k(G[m])=m^2D_k(G)$.
+\end{lemma}
+\begin{proof} Lifting an optimal colouring of $G$ gives $\le$. Conversely, colour $G[m]$ and choose one vertex uniformly and independently from each
+class of the blow-up. The chosen vertices induce a copy of $G$, with at least $D_k(G)$ monochromatic edges, and each monochromatic edge of $G[m]$ is chosen
+with probability $m^{-2}$.
+\end{proof}
+This is a standard argument; compare \cite[Theorem 7]{EGS}, which \cite{BCL} uses for the Gr\"otzsch graph. By the lemma it remains to
+consider $F$ and $H$.
+
+If $n\ge80$, there is a counterexample on exactly $n$ vertices: add $n-16\lfloor n/16\rfloor$ isolated vertices to $F[\lfloor n/16\rfloor]$, and
+note that $363\lfloor n/16\rfloor^2>n^2$.
+
+\section{The Clebsch graph}
+The vertices of $F$ are the subsets of $\{1,\dots,5\}$ of even size, adjacent when their symmetric difference has size $4$. Then $F$ is
+$5$-regular and triangle-free, and two non-adjacent vertices have exactly two common neighbours.
+\begin{lemma}\label{lem:five} An independent set of $F$ has at most five elements. The independent sets of size five are the neighbourhoods $N(v)$.
+\end{lemma}
+\begin{proof} By symmetry we may assume that $\emptyset$ belongs to the set. The other elements are then $2$-subsets, and any two of them meet, since
+the symmetric difference of two disjoint pairs has size $4$. So they form a triangle or a star. A star has at most four
+elements, and with $\emptyset$ the full star with centre $i$ is $N(\{1,\dots,5\}\setminus\{i\})$.
+\end{proof}
+\begin{lemma}\label{lem:match} Two disjoint independent sets of size five are $N(u)$ and $N(v)$ with $u$ and $v$ adjacent, and the other six vertices induce three disjoint edges.
+\end{lemma}
+\begin{proof} The sets are $N(u)$ and $N(v)$ with $u\ne v$, and non-adjacent vertices have common neighbours, so $u$ and $v$ are adjacent. A vertex
+$x\notin N(u)\cup N(v)$ is adjacent to neither $u$ nor $v$ and differs from both. It has two neighbours in $N(u)$ and two in $N(v)$, hence exactly one among the other six vertices.
+\end{proof}
+\begin{proposition} $D_3(F)=3$.\end{proposition}
+\begin{proof} The classes $N(u)$, $N(v)$ and the remaining six vertices, with $u$ and $v$ adjacent, give three monochromatic edges. Suppose some colouring has at
+most two. Remove one endpoint of each monochromatic edge. At least $14$ vertices remain, partitioned into three independent sets. By Lemma~\ref{lem:five}
+two of them have size five and the third has size at least four. But by Lemma~\ref{lem:match} the third lies in a graph with six vertices and
+three disjoint edges, whose independent sets have at most three elements.
+\end{proof}
+Unequal blow-ups of $F$ cannot reach the constant $43/2500$.
+\begin{proposition}\label{prop:weights} Every blow-up of $F$ with $n$ vertices, with classes of arbitrary sizes, satisfies $D_3\le n^2/64$.
+\end{proposition}
+\begin{proof} For an edge $uv$ of $F$, the edge $uv$ and the three edges of Lemma~\ref{lem:match} form a matching. The endpoints of an edge agree on
+exactly one $i\in\{1,\dots,5\}$, and this matching consists of all edges that agree on the same $i$ with the same
+value: the eight even sets with a given value at $i$ are joined in four complementary pairs. Thus there are ten such matchings, each vertex lies in five of them, and leaving out any of its four edges gives
+the monochromatic edges of a colouring. Let $w_x$ be the class sizes divided by $n$. Some matching covers vertices of total weight $T\le\frac12$. Let $t_1,\dots,t_4$ be
+the weights of its four pairs and $L$ the largest. Leaving out the heaviest pair gives a colouring of cost at most
+$\sum t_i^2/4-L^2/4\le L(T-L)/4\le T^2/16\le 1/64$, in units of $n^2$.
+\end{proof}
+Since $\frac1{64}<\frac{43}{2500}$, no blow-up of $F$ is as good as $H$. Among all weightings of $F$, equal weights are a strict local maximum of the minimum cost: the vectors of monochromatic degrees of the $120$ optimal colourings (up to renaming colours) have a constant sum and span $\mathbb R^{16}$, by an exact computation. Indeed, at
+equal weights the gradient of the cost of an optimal colouring is its vector of monochromatic degrees divided by $16$. For a nonzero direction with
+coordinate sum zero the $120$ directional derivatives add up to zero, and they do not all vanish because the vectors span $\mathbb R^{16}$. So their
+minimum is negative and, by compactness of the unit sphere, bounded away from zero, while the quadratic remainders are at most a constant times the
+squared norm of the perturbation. We do not know whether equal weights are the global maximum; numerical experiments suggest it.
+
+\section{The Higman--Sims graph: a bound by hand}\label{sec:spec}
+We use only that $H$ is strongly regular with parameters $(100,22,0,6)$. Its adjacency matrix satisfies
+\begin{equation}\label{eq:srg}A^2=16I-6A+6J,\qquad A\mathbf 1=22\cdot\mathbf 1,\end{equation}
+so the eigenvalues are $22$, $2$ and $-8$, and $P=\frac1{100}(20I-10A+2J)$ is the orthogonal projection onto the eigenspace of $-8$.
+\begin{lemma}\label{lem:cubic} If $z$ is in the image of $P$, then $\sum_vz(v)^3=0$. More generally $\sum_vz(v)z'(v)z''(v)=0$ for $z,z',z''$ in the image of $P$.
+\end{lemma}
+\begin{proof} Let $p_v$ be the rows of $P$ and $\mathcal T=\sum_vp_v\otimes p_v\otimes p_v$. As $P^2=P$, we have $\norm{\mathcal T}^2=\sum_{u,v}P_{uv}^3$. Each row of $100P$ has one entry
+$22$, twenty-two entries $-8$ and seventy-seven entries $2$, and $22^3-22\cdot8^3+77\cdot2^3=0$. So $\mathcal T=0$.
+\end{proof}
+This expresses that a Krein parameter of $H$ vanishes; see \cite{CGS}.
+\begin{proposition}\label{prop:135} A set $S$ of $s=100p$ vertices of $H$ spans at least $L(p)=\frac{25}{144}(3281p-835)$ edges. Hence $D_3(H)\ge135$.
+\end{proposition}
+\begin{proof} Let $x$ be the indicator of $S$, $e$ the number of edges in $S$, $y=x-p\mathbf 1$, $z=Py$, $r=y-z$ and $R=\norm r^2$. Since $y\perp\mathbf 1$, we have $Ar=2r$ and
+\[2e=x^{\top}Ax=2200p^2+2R-8(100p(1-p)-R),\qquad\text{so}\qquad e=1500p^2-400p+5R.\]
+In particular $e\ge1500p^2-400p$, which exceeds $L(p)$ for $p\ge\frac12$. Let $p\le\frac12$. We have $r=\frac1{10}(A+8I)y=\frac1{10}(8x+Ax-30p\mathbf 1)$. Expand
+$\sum_v(y-r)^3=0$ and use $y^2=(1-2p)y+p(1-p)\mathbf 1$ and $\sum_vy(v)r(v)=R$:
+\[100p(1-p)(1-2p)=\sum_v\bigl(3-3p-3x(v)+r(v)\bigr)r(v)^2\le\Bigl(\frac{26}5-6p\Bigr)R.\]
+For the inequality, $(\frac{26}5-6p)-(3-3p-3x+r)=\frac1{10}(22-Ax+22x)\ge0$ at every vertex. Therefore
+\begin{gather*}e\ge f(p)=1500p^2-400p+\frac{500p(1-p)(1-2p)}{\frac{26}5-6p},\\ f(p)-L(p)=\frac{125(3p-1)^2(2171-2560p)}{144(13-15p)}\ge0 .\end{gather*}
+For the three classes of a colouring the numbers $p$ add up to $1$, so there are at least $\frac{25}{144}(3281-3\cdot835)=\frac{2425}{18}>134$ monochromatic edges.
+\end{proof}
+Already $135/100^2=27/2000>3/256$. The weaker bound $D_3(H)\ge100$, which already disproves the conjecture, follows from a known eigenvalue bound: a $\kappa$-regular graph on
+$n$ vertices with least eigenvalue $s$ has no $3$-partite subgraph with more than $\frac n3(\kappa-s)$ edges \cite{DS,Nik}, and for $H$ this
+number is $1000$, out of $1100$ edges.
+
+
+\section{The Higman--Sims graph: the bound 172}\label{sec:172}
+Suppose that a colouring with $D_3(H)=m\le171$ monochromatic edges has classes $S_0,S_1,S_2$ of sizes $s_0\le s_1\le s_2$. By the proof of Proposition~\ref{prop:135},
+$\sum_i(1500(s_i/100)^2-4s_i)\le171$; this leaves $153$ triples $(s_0,s_1,s_2)$. For a vertex $v$ in $S_j$ let $x_i=[i=j]$ and let $d_i$ be the
+number of neighbours in $S_i$. Then $\sum d_i=22$ and, as the colouring is optimal, $d_j=\min_id_i$. This leaves $300$ possible \emph{states} $(j,d)$. The numbers of vertices in each
+state are nonnegative, add up to $100$, and satisfy the following linear conditions. Sums are over all vertices.
+\begin{enumerate}
+\item $\sum x_i=s_i$, and $\sum(x_id_k-x_kd_i)=0$.
+\item $\sum\bigl((d_i-2x_i)^2+10x_id_i\bigr)=20s_i+6s_i^2$, from $(A-2I)^2=20I-10A+6J$.
+\item $\sum z_i^3=0$ and $\sum z_0z_1(z_0-z_1)=0$ for $z_i=5(d_i-2x_i)-s_i$, by Lemma~\ref{lem:cubic}, as $z_i=-50Px_i$.
+\end{enumerate}
+Further, let $S$ be a class of size $s$, $d(v)=|N(v)\cap S|$ and $18\le k\le\min(22,s)$. A vertex with $d(v)\ge k$ is not in $S$. Two vertices have at most six common neighbours, so $r$ such vertices
+have at least $rk-6\binom r2$ neighbours in $S$. Hence there are at most $M$ of them, where $M+1$ is the least $r\le9$ with $rk-6\binom r2>s$, and $M=100$ if there is no such $r$.
+\begin{enumerate}\setcounter{enumi}{3}
+\item Let $M>1$, $1\le h\le5$ and $a=(2k-s)_+(h-s+2k-6)_+$. Then $a\,(|\{v:d(v)\ge k\}|-1)\le(M-1)\sum_{v\in S}(h-d(v))_+$. Indeed, if two such vertices exist, they have at least
+$2k-s$ common neighbours in $S$. Each of these is adjacent to none of the at least $2k-6$ vertices of $S$ that are adjacent to one of the two, so it has $d\le s-2k+6$.
+\item Let $q=s-k$, $1\le h\le k-16$, $\ell=\max\bigl((k-16)q,\,5q-5\binom{22-k}2\bigr)$ and $a=\ell-hq>0$. Then $a\,|\{v:d(v)=k\}|\le M\sum_{v\in S}(d(v)-h)_+$. Indeed, let $d(v)=k$, $B=N(v)\setminus S$ and
+$Y=S\setminus N(v)$, so $|B|=22-k$ and $|Y|=q$. A vertex $y\in Y$ has six common neighbours with $v$, so $d(y)\ge6-b_y$ with $b_y=|N(y)\cap B|\le22-k$. Moreover $\sum_{y\in Y}b_y\le\sum_{y\in Y}\bigl(1+\binom{b_y}2\bigr)\le q+5\binom{22-k}2$, because two
+vertices of $B$ have $v$ and at most five vertices of $Y$ as common neighbours. So $\sum_{y\in Y}d(y)\ge\ell$.
+\end{enumerate}
+The number $2m$ is the sum of the own-colour degrees $d_j$. For each of the $153$ triples an integer certificate from linear programming duality shows that (1)--(5) imply $2m>342$. So $m\ge172$, a contradiction. In detail, write
+the conditions on the vector $u\ge0$ of the $300$ state counts as $Bu=b$ and $Uu\le f$, and let $c$ be the vector of own-colour degrees, so that
+$\mathbf 1^{\top}u=100$ and $c^{\top}u=2m$. Put $Q=10^{12}$. For each triple the certificate consists of integer vectors $y$ and $w$ with $w\le0$. Let $\delta$
+be the least entry of $Qc-B^{\top}y-U^{\top}w$. Since $w^{\top}Uu\ge w^{\top}f$, we obtain
+\[2mQ\ge b^{\top}y+f^{\top}w+100\,\delta,\]
+and the right-hand side exceeds $342\,Q$ in every case. This needs only integer arithmetic. The certificate was checked by the original
+verifier and by two separately written programs. A colouring with $182$ monochromatic edges and
+classes of sizes $29$, $35$ and $36$ is included in the data. The vertices are numbered as in the accompanying file; an explicit isomorphism to the graph used in the formalisation is computed by the checking program.
+ This proves Theorem~\ref{thm:main}. Extensive heuristic search found no colouring with fewer than $182$; this is not a proof.
+
+\section{Formal verification}
+The following are formalised in Lean~4 \cite{Lean4} (version 4.37.0-rc2) with the corresponding version of Mathlib \cite{Mathlib}: the definition of $D_k$ by edge deletion and its description by colourings, Lemma~\ref{lem:blow}, $D_3(F)=3$ and $D_3(F[m])=3m^2$, a counterexample on $n$ vertices for every
+$n\ge80$, Proposition~\ref{prop:135} for $H$ and $D_3(H[m])\ge135m^2$, and the negation of the conjecture. For $D_3(F)\ge3$ the formal proof uses a finite search evaluated by the kernel instead of the argument above.
+Only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} are used. The exported proofs were also accepted by the independent type checker nanoda.
+Proposition~\ref{prop:weights}, the remark on equal weights after it, and Section~\ref{sec:172} are not formalised.
+
+\section*{Author contribution and use of AI}
+The author initiated and directed the research, posed the questions and coordinated the work between AI systems. The research was conducted with assistance from ChatGPT (OpenAI) and Claude (Anthropic). ChatGPT
+proposed the two counterexamples, developed the arguments in Sections 2 and \ref{sec:spec}, including an argument for local maximality, and generated the
+certificate for Section~\ref{sec:172}. It also reviewed a draft of this paper. Claude contributed the independent verification, including a second route to the Higman--Sims graph with a weaker bound and the rank
+computation with the $120$ optimal colourings in Section~2, the literature search, the Lean formalisation and the text.
+The author takes full responsibility for the manuscript.
+
+\section*{Data availability}
+The Lean files, the certificates, the colouring and the checking programs (version 1.0.0) are available at
+\begin{center}\url{https://github.com/matthewvandiest89-web/tripartite-subgraphs-counterexamples}\end{center}
+and are archived together with this paper at \url{https://doi.org/10.5281/zenodo.25534666}. The code and data are released under the Apache License
+2.0 and the paper under CC BY 4.0.
+
+\begin{thebibliography}{9}
+\bibitem{BCL} J. Balogh, F. C. Clemen, and B. Lidick\'y, \emph{10 problems for partitions of triangle-free graphs}, European J. Combin. \textbf{121} (2024), 103841, arXiv:2203.15764.
+\bibitem{BCLNV} J. Balogh, F. C. Clemen, B. Lidick\'y, S. Norin, and J. Volec, \emph{The spectrum of triangle-free graphs}, SIAM J. Discrete Math. \textbf{37} (2023), 1173--1179, arXiv:2204.00093.
+\bibitem{CCZ} D. Cai, Z. Chen, and X.-D. Zhang, \emph{The sum of the largest and smallest adjacency eigenvalues of triangle-free graphs}, 2026, arXiv:2612.23976.
+\bibitem{CGS} P. J. Cameron, J.-M. Goethals, and J. J. Seidel, \emph{Strongly regular graphs having strongly regular subconstituents}, J. Algebra \textbf{55} (1978), 257--280.
+\bibitem{EGS} P. Erd\H{o}s, E. Gy\H{o}ri, and M. Simonovits, \emph{How many edges should be deleted to make a triangle-free graph bipartite?}, Sets, graphs and numbers, Colloq. Math. Soc. J\'anos Bolyai \textbf{60}, North-Holland, 1992, pp. 239--263.
+\bibitem{HS} D. G. Higman and C. C. Sims, \emph{A simple group of order 44,352,000}, Math. Z. \textbf{105} (1968), 110--113.
+\bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, CPP 2020, ACM, 2020, pp. 367--381.
+\bibitem{Lean4} L. de Moura and S. Ullrich, \emph{The Lean 4 theorem prover and programming language}, CADE 28, LNCS 12699, Springer, 2021, pp. 625--635.
+\bibitem{DS} E. R. van Dam and R. Sotirov, \emph{New bounds for the max-$k$-cut and chromatic number of a graph}, Linear Algebra Appl. \textbf{488} (2016), 216--234, arXiv:1503.06595.
+\bibitem{Nik} V. Nikiforov, \emph{Max $k$-cut and the smallest eigenvalue}, Linear Algebra Appl. \textbf{504} (2016), 462--467, arXiv:1604.02088.
+\bibitem{vD} M. L. van Diest, \emph{A counterexample to a conjecture of Balogh, Clemen and Lidick\'y on unbalanced partitions of triangle-free graphs}, preprint, 2026, \href{https://doi.org/10.5281/zenodo.25522033}{doi:10.5281/zenodo.25522033}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,9 @@
+A graph (100,22,0,6), symmetric, loopless, triangle-free: ok; edges 1100
+B witness: sizes [29, 35, 36] monochromatic edges 182 on the package graph and, via an explicit isomorphism, on the Lean graph
+  package labels = Lean labels: False ; no single recolouring improves the witness; same colouring in Lean labels:
+  2020100221010111100111022021000102100002211120001111012102121222100010201010202210202102101112121222
+C rows sound on real sets: 300 colourings (13 equalities each), 112620 inequality tests, 33769 with a vertex of degree >= k, 947 tight
+D 153 size triples covered exactly; smallest bound on 2m: 342199948271803 / 10^12 at (23, 36, 41) > 342, so m > 171, m >= 172
+  rows actually used: [(4, 18, 1), (4, 18, 2), (4, 18, 3), (4, 18, 4), (4, 18, 5), (4, 19, 1), (4, 19, 2), (4, 19, 3), (4, 19, 4), (4, 19, 5), (4, 20, 1), (4, 20, 2), (4, 20, 3), (4, 20, 4), (4, 20, 5), (4, 21, 1), (4, 21, 2), (4, 21, 3), (4, 21, 4), (4, 21, 5), (4, 22, 1), (4, 22, 2), (4, 22, 3), (4, 22, 4), (4, 22, 5), (5, 18, 1), (5, 18, 2), (5, 19, 1), (5, 19, 2), (5, 19, 3), (5, 20, 1), (5, 20, 2), (5, 20, 3), (5, 20, 4), (5, 21, 1), (5, 21, 2), (5, 21, 3), (5, 21, 4), (5, 22, 1), (5, 22, 2), (5, 22, 3), (5, 22, 4), (5, 22, 5)]
+E corrupted certificates rejected: 4 of 4
+ALL OK
